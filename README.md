@@ -49,6 +49,7 @@ identically, so the graphs still match while the bytes drift.
 
 Tagging a commit `vMAJOR.MINOR.PATCH` builds, tests and publishes the library as
 a NuGet package on GitHub Packages, plus a GitHub release carrying `HKX2.dll`.
+When Trusted Publishing is configured, CI also pushes the same package to NuGet.org.
 See [README-ci.md](README-ci.md) for how to consume the package and what CI does
 and does not cover.
 

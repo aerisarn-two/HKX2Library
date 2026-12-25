@@ -31,9 +31,17 @@ The release carries `HKX2.dll`, `HKX2.pdb` and the `.nupkg`. It is created after
 the package push, so a failed push never leaves a release advertising a version
 that is not on the feed.
 
+## NuGet.org
+
+Create a NuGet.org Trusted Publishing policy for `aerisarn-two/HKX2Library`,
+workflow `release.yml`, environment `nuget`, allowing new packages and versions
+of `HKX2`. Tag pushes publish the tested package using OIDC as `aerisarn`.
+Set the Actions repository variable `NUGET_USER` only to override the
+profile or to enable publishing in a fork with its own policy.
+
 ## Consuming the package
 
-The package goes to GitHub Packages, not nuget.org. Consumers need a
+For versions on NuGet.org use `dotnet add package HKX2`. For GitHub Packages use a
 `nuget.config` pointing at the feed and a personal access token with
 `read:packages`:
 
